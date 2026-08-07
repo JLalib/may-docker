@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  may:
+    image: ghcr.io/dannymcc/may:latest
+    container_name: may-vehicle-tracker
+    restart: unless-stopped
+    ports:
+      - "5050:5050"
+    volumes:
+      - may_data:/app/data
+    environment:
+      # Secret key para sesiones (genera uno fuerte)
+      - SECRET_KEY=tu-secret-key-super-seguro-aqui
+      # Contraseña admin (si no la pones, genera una random)
+      - ADMIN_PASSWORD=CambiaAlAdmin123!
+      # Base de datos (SQLite por defecto)
+      - DATABASE_URL=sqlite:////app/data/may.db
+      # Carpeta uploads
+      - UPLOAD_FOLDER=/app/data/uploads
+
+volumes:
+  may_data:
